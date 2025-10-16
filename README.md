@@ -5,8 +5,7 @@ A modern, full-stack e-commerce platform inspired by TikTok's engaging user expe
 ## 🌐 Live Demo
 
 - **Frontend**: [http://shoptok-frontend-1760633348.s3-website-us-east-1.amazonaws.com](http://shoptok-frontend-1760633348.s3-website-us-east-1.amazonaws.com)
-- **Backend API**: [http://shoptok-backend-prod.eba-2z4qtdqd.us-east-1.elasticbeanstalk.com](http://shoptok-backend-prod.eba-2z4qtdqd.us-east-1.elasticbeanstalk.com)
-- **API Health Check**: [http://shoptok-backend-prod.eba-2z4qtdqd.us-east-1.elasticbeanstalk.com/health](http://shoptok-backend-prod.eba-2z4qtdqd.us-east-1.elasticbeanstalk.com/health)
+
 
 ## ✨ Features
 
@@ -272,4 +271,5 @@ git push origin main
 
 Project Lead: Maximillian Ngoubi Diamgha
 GitHub: @ngoubimaximillian12
+
 
