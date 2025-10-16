@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+uploads/*
+!uploads/.gitkeep
+*.log
+.DS_Store
+database.sqlite
+
+# Elastic Beanstalk Files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml

@@ -1,0 +1,285 @@
+import { useState } from 'react'
+import { useParams, Link } from 'react-router-dom'
+import { MapPin, Calendar, Link2, MoreVertical, Flag, Share2, MessageCircle } from 'lucide-react'
+import Button from '@/components/common/Button'
+import Avatar from '@/components/common/Avatar'
+import ShareButton from '@/components/common/ShareButton'
+import ReportModal from '@/components/common/ReportModal'
+
+export default function UserProfile() {
+  const { username } = useParams()
+  const [activeTab, setActiveTab] = useState<'videos' | 'products' | 'likes'>('videos')
+  const [following, setFollowing] = useState(false)
+  const [showMenu, setShowMenu] = useState(false)
+  const [showReport, setShowReport] = useState(false)
+
+  const user = {
+    username: 'johndoe',
+    name: 'John Doe',
+    avatar: 'https://i.pravatar.cc/150?img=12',
+    verified: true,
+    bio: '🎬 Content Creator | 📦 Product Reviewer | 💡 Tech Enthusiast\nSharing amazing finds and honest reviews!',
+    followers: 125000,
+    following: 892,
+    likes: 2500000,
+    location: 'San Francisco, CA',
+    website: 'https://johndoe.com',
+    joined: 'January 2023'
+  }
+
+  const videos = [
+    { id: '1', thumbnail: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300', views: '1.2M', likes: '45K' },
+    { id: '2', thumbnail: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300', views: '892K', likes: '32K' },
+    { id: '3', thumbnail: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300', views: '756K', likes: '28K' },
+    { id: '4', thumbnail: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300', views: '654K', likes: '25K' },
+    { id: '5', thumbnail: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300', views: '543K', likes: '21K' },
+    { id: '6', thumbnail: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300', views: '432K', likes: '18K' }
+  ]
+
+  const products = [
+    { id: '1', name: 'Wireless Headphones', price: 299.99, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200' },
+    { id: '2', name: 'Smart Watch', price: 399.99, image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200' },
+    { id: '3', name: 'Phone Case', price: 29.99, image: 'https://images.unsplash.com/photo-1601593346740-925612772716?w=200' }
+  ]
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-12">
+      {/* Cover Image */}
+      <div className="h-64 bg-gradient-to-r from-primary-400 to-pink-400"></div>
+
+      <div className="max-w-5xl mx-auto px-4 -mt-20">
+        {/* Profile Header */}
+        <div className="bg-white rounded-xl shadow-md p-8 mb-6">
+          <div className="flex flex-col md:flex-row gap-6">
+            {/* Avatar */}
+            <div className="relative">
+              <Avatar src={user.avatar} verified={user.verified} size="xl" />
+            </div>
+
+            {/* User Info */}
+            <div className="flex-1">
+              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                <div>
+                  <h1 className="text-3xl font-bold mb-1">{user.name}</h1>
+                  <p className="text-gray-600">@{user.username}</p>
+                </div>
+
+                <div className="flex items-center gap-3 mt-4 md:mt-0">
+                  <Button
+                    onClick={() => setFollowing(!following)}
+                    variant={following ? 'outline' : 'primary'}
+                  >
+                    {following ? 'Following' : 'Follow'}
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Message
+                  </Button>
+                  <ShareButton
+                    url={`/profile/${username}`}
+                    title={`${user.name}'s Profile`}
+                    description={user.bio}
+                  />
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowMenu(!showMenu)}
+                      className="p-2 hover:bg-gray-100 rounded-full"
+                    >
+                      <MoreVertical className="w-5 h-5" />
+                    </button>
+                    {showMenu && (
+                      <>
+                        <div className="fixed inset-0 z-10" onClick={() => setShowMenu(false)} />
+                        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border py-2 z-20">
+                          <button
+                            onClick={() => {
+                              setShowReport(true)
+                              setShowMenu(false)
+                            }}
+                            className="w-full px-4 py-2 text-left hover:bg-gray-100 flex items-center gap-2 text-red-600"
+                          >
+                            <Flag className="w-4 h-4" />
+                            Report User
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Stats */}
+              <div className="flex gap-6 mb-4">
+                <Link to="/followers" className="hover:underline">
+                  <span className="font-bold">{user.followers.toLocaleString()}</span>
+                  <span className="text-gray-600 ml-1">Followers</span>
+                </Link>
+                <div>
+                  <span className="font-bold">{user.following.toLocaleString()}</span>
+                  <span className="text-gray-600 ml-1">Following</span>
+                </div>
+                <div>
+                  <span className="font-bold">{user.likes.toLocaleString()}</span>
+                  <span className="text-gray-600 ml-1">Likes</span>
+                </div>
+              </div>
+
+              {/* Bio */}
+              <p className="text-gray-800 mb-4 whitespace-pre-line">{user.bio}</p>
+
+              {/* Additional Info */}
+              <div className="flex flex-wrap gap-4 text-gray-600 text-sm">
+                {user.location && (
+                  <div className="flex items-center gap-1">
+                    <MapPin className="w-4 h-4" />
+                    {user.location}
+                  </div>
+                )}
+                {user.website && (
+                  <a
+                  
+                    href={user.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-primary-600 hover:underline"
+                  >
+                    <Link2 className="w-4 h-4" />
+                    {user.website.replace('https://', '')}
+                  </a>
+                )}
+                <div className="flex items-center gap-1">
+                  <Calendar className="w-4 h-4" />
+                  Joined {user.joined}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="bg-white rounded-xl shadow-md mb-6">
+          <div className="flex border-b">
+            <button
+              onClick={() => setActiveTab('videos')}
+              className={`flex-1 py-4 font-semibold transition-colors ${
+                activeTab === 'videos'
+                  ? 'text-primary-600 border-b-2 border-primary-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Videos
+            </button>
+            <button
+              onClick={() => setActiveTab('products')}
+              className={`flex-1 py-4 font-semibold transition-colors ${
+                activeTab === 'products'
+                  ? 'text-primary-600 border-b-2 border-primary-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Products
+            </button>
+            <button
+              onClick={() => setActiveTab('likes')}
+              className={`flex-1 py-4 font-semibold transition-colors ${
+                activeTab === 'likes'
+                  ? 'text-primary-600 border-b-2 border-primary-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Likes
+            </button>
+          </div>
+
+          <div className="p-6">
+            {/* Videos Tab */}
+            {activeTab === 'videos' && (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {videos.map((video) => (
+                  <Link
+                    key={video.id}
+                    to={`/feed?video=${video.id}`}
+                    className="relative aspect-[9/16] rounded-lg overflow-hidden group"
+                  >
+                    <img
+                      src={video.thumbnail}
+                      alt="Video thumbnail"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 text-white text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>👁 {video.views}</span>
+                        <span>❤️ {video.likes}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* Products Tab */}
+            {activeTab === 'products' && (
+              <div className="grid md:grid-cols-3 gap-6">
+                {products.map((product) => (
+                  <Link
+                    key={product.id}
+                    to={`/products/${product.id}`}
+                    className="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
+                  >
+                    <div className="aspect-square">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-semibold mb-2 line-clamp-2">{product.name}</h3>
+                      <p className="text-primary-600 font-bold">${product.price}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* Likes Tab */}
+            {activeTab === 'likes' && (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {videos.slice(0, 4).map((video) => (
+                  <Link
+                    key={video.id}
+                    to={`/feed?video=${video.id}`}
+                    className="relative aspect-[9/16] rounded-lg overflow-hidden group"
+                  >
+                    <img
+                      src={video.thumbnail}
+                      alt="Video thumbnail"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 text-white text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>👁 {video.views}</span>
+                        <span>❤️ {video.likes}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Report Modal */}
+      {showReport && (
+        <ReportModal
+          type="user"
+          id={username || ''}
+          onClose={() => setShowReport(false)}
+        />
+      )}
+    </div>
+  )
+}

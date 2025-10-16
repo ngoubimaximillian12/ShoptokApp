@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your Order Has Shipped</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: linear-gradient(135deg, #ef4444 0%, #ec4899 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
+    .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; }
+    .tracking-box { background: white; padding: 20px; border-radius: 5px; margin: 20px 0; text-align: center; }
+    .button { display: inline-block; padding: 12px 30px; background: #ef4444; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Your Order Has Shipped! 📦</h1>
+    </div>
+    <div class="content">
+      <h2>Great news!</h2>
+      <p>Your order #{{orderId}} is on its way!</p>
+      <div class="tracking-box">
+        <h3>Tracking Number</h3>
+        <p style="font-size: 20px; font-weight: bold; color: #ef4444;">{{trackingNumber}}</p>
+        <p><strong>Estimated Delivery:</strong> {{deliveryDate}}</p>
+      </div>
+      <a href="{{trackingUrl}}" class="button">Track Your Package</a>
+    </div>
+  </div>
+</body>
+</html>
